@@ -18,8 +18,11 @@ const apk = (repo: string, file: string) => `https://github.com/amrcs92/${repo}/
 
 export type ProjectId = "cartopia" | "dawa2" | "fakkerni" | "claude-usage-tray";
 
-/** `apk` is the main button: a download (an .exe when `kind` is "exe") or a video tour when `kind` is "video"; `view` is the project site, or the source repo when `code` is set. */
-export const projectLinks: Record<ProjectId, { apk: string; kind?: "exe" | "video"; code?: boolean; view?: { en: string; ar: string } }> = {
+/** A Google Play listing, with the store page in the reader's language. */
+export const playStore = (pkg: string, lang: string) => `https://play.google.com/store/apps/details?id=${pkg}&hl=${lang}`;
+
+/** `apk` is the main button: a download (an .exe when `kind` is "exe"), a video tour when `kind` is "video", or the Play package name when `kind` is "play"; `view` is the project site, or the source repo when `code` is set. */
+export const projectLinks: Record<ProjectId, { apk: string; kind?: "exe" | "video" | "play"; code?: boolean; view?: { en: string; ar: string } }> = {
   cartopia: {
     apk: "https://youtu.be/kiOWb290oNQ",
     kind: "video",
@@ -31,7 +34,8 @@ export const projectLinks: Record<ProjectId, { apk: string; kind?: "exe" | "vide
     view: { en: `${siteUrl}/dawa2-site/`, ar: `${siteUrl}/dawa2-site/ar/` },
   },
   fakkerni: {
-    apk: apk("fakkerni-site", "fakkerni.apk"),
+    apk: "com.amrcs92.fakkerni",
+    kind: "play",
     view: { en: `${siteUrl}/fakkerni-site/`, ar: `${siteUrl}/fakkerni-site/ar/` },
   },
   "claude-usage-tray": {

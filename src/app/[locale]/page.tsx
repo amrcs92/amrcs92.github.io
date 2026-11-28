@@ -8,8 +8,8 @@ import { ThemeToggle } from "@/components/ThemeToggle";
 import { ExperienceSwitcher } from "@/components/ExperienceSwitcher";
 import { AiPipeline } from "@/components/AiPipeline";
 import { HeroType } from "@/components/HeroType";
-import { ArrowIcon, CodeIcon, DownloadIcon, ExternalIcon, MailIcon, PersonIcon, PlayIcon } from "@/components/icons";
-import { asset, links, projectLinks, shotNames, shotSize, wideShots, type ProjectId } from "@/site.config";
+import { ArrowIcon, CodeIcon, DownloadIcon, ExternalIcon, MailIcon, PersonIcon, PlayIcon, PlayStoreIcon } from "@/components/icons";
+import { asset, links, playStore, projectLinks, shotNames, shotSize, wideShots, type ProjectId } from "@/site.config";
 
 /** Both theme variants render; CSS shows the one matching the active theme. Screens always match the page language. */
 function Shot({ id, i, lang, label, name }: { id: ProjectId; i: 0 | 1; lang: string; label: string; name: string }) {
@@ -122,6 +122,8 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
                       <div className="cn-ctas">
                         {pl.kind === "video" ? (
                           <a className="cn-btn pri" href={pl.apk} target="_blank" rel="noopener noreferrer"><PlayIcon />{c.ui.video}</a>
+                        ) : pl.kind === "play" ? (
+                          <a className="cn-btn pri" href={playStore(pl.apk, locale)} target="_blank" rel="noopener noreferrer"><PlayStoreIcon />{c.ui.play}</a>
                         ) : (
                           <a className="cn-btn pri" href={pl.apk}><DownloadIcon />{pl.kind === "exe" ? c.ui.exe : c.ui.apk}</a>
                         )}
