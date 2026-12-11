@@ -7,12 +7,10 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: pages
-  cancel-in-progress: true
+  group: deploy-website
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -27,10 +25,6 @@ jobs:
       - run: npm run lint
       - run: npx tsc --noEmit
       - run: npm run build
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: out
       - uses: actions/upload-artifact@v4
         with:
           name: site
@@ -40,18 +34,6 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
-
-  deploy-hetzner:
-    needs: build
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
     steps:
       - uses: actions/download-artifact@v4
         with:
@@ -75,3 +57,6 @@ jobs:
         run: |
           chmod -R u=rwX,go=rX out
           rsync -rlptz --delete -e "ssh -i ~/.ssh/deploy_key -o BatchMode=yes" out/ "$SSH_USER@$SSH_HOST:/"
+
+      - name: Check the website
+        run: curl -fsS -o /dev/null https://amrashraf.dev/en/
