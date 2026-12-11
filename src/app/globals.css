@@ -188,6 +188,33 @@ html[lang="ar"] .cn-name { letter-spacing: 0; line-height: 1.3; font-weight: 700
 .cn-edu .y { font-family: var(--font-cn-mono); color: var(--cn-accent); font-size: 13px; }
 .cn-edu b { font-weight: 600; font-size: 17px; }
 
+/* YouTube: latest video large, the rest in a list beside it, shorts in a row that scrolls sideways */
+.cn-vid-h { display: flex; gap: 10px; margin: 0 0 14px; font-family: var(--font-cn-mono); font-size: 16px; font-weight: 500; }
+.cn-vid-h span { color: var(--cn-muted); }
+.cn-vid { display: grid; margin-bottom: var(--space-8); overflow: hidden; }
+.cn-vid-img { position: relative; display: block; }
+.cn-vid-img img { display: block; width: 100%; height: auto; }
+.cn-vid-img span { position: absolute; right: 8px; bottom: 8px; padding: 3px 6px; border-radius: var(--radius-sm); background: rgb(0 0 0 / .82); color: #fff; font: 500 12px/1.2 var(--font-cn-mono); }
+.cn-vid-b { padding: 18px; }
+.cn-vid-b .cn-tagline { margin: 0 0 6px; }
+.cn-vid-b h4 { margin: 0; font-size: 22px; font-weight: 600; line-height: 1.3; text-align: left; }
+.cn-vid-b .mut { margin: 8px 0 16px; }
+.cn-vid-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--cn-line); }
+.cn-vid-list li + li { border-top: 1px solid var(--cn-line); }
+.cn-vid-list a { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 12px; align-items: center; padding: 8px 12px; font-size: 14px; font-weight: 500; line-height: 1.35; text-decoration: none; }
+.cn-vid-list a:hover { background: color-mix(in srgb, var(--cn-accent) 10%, var(--cn-surface)); }
+.cn-vid-list a:focus-visible { outline-offset: -2px; }
+.cn-vid-list a > [lang] { text-align: left; }
+.cn-vid-list .cn-vid-img { overflow: hidden; border-radius: var(--radius-sm); }
+.cn-vid-list .cn-vid-img span { right: 4px; bottom: 4px; font-size: 11px; padding: 2px 4px; }
+.cn-shorts { list-style: none; display: flex; gap: 12px; margin: 0 0 var(--space-6); padding: 0 0 14px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: thin; scrollbar-color: var(--cn-muted) transparent; }
+.cn-shorts li { flex: 0 0 148px; scroll-snap-align: start; }
+.cn-shorts a { display: block; height: 100%; overflow: hidden; font-size: 13.5px; font-weight: 500; line-height: 1.4; text-decoration: none; }
+.cn-shorts a:hover { border-color: var(--cn-accent); }
+.cn-shorts a:focus-visible { outline-offset: -2px; }
+.cn-shorts img { display: block; width: 100%; height: auto; }
+.cn-shorts a > span { display: block; padding: 10px 12px 14px; text-align: left; }
+
 .cn-contact { padding-block: var(--space-16) var(--space-6); border-top: 1px solid var(--cn-line); }
 .cn-cmd { font-family: var(--font-cn-mono); font-size: 18px; padding: 22px 18px; margin: 18px 0 22px; overflow-wrap: anywhere; }
 .cn-cmd a { color: var(--cn-accent); text-decoration: underline; text-underline-offset: 5px; }
@@ -216,6 +243,11 @@ html[lang="ar"] .cn-name { letter-spacing: 0; line-height: 1.3; font-weight: 700
   html[lang="ar"] .cn-name { font-size: 64px; }
   .cn-sec { padding-block: var(--space-24); }
   .cn-skills { grid-template-columns: repeat(4, 1fr); }
+  .cn-vid { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+  .cn-vid-b { padding: 22px 24px; }
+  .cn-vid-b h4 { font-size: 24px; }
+  .cn-vid-list { border-top: 0; border-inline-start: 1px solid var(--cn-line); }
+  .cn-shorts li { flex-basis: 188px; }
   .cn-cmd { font-size: 30px; padding: 28px; }
 }
 }

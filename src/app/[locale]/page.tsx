@@ -9,7 +9,7 @@ import { ExperienceSwitcher } from "@/components/ExperienceSwitcher";
 import { AiPipeline } from "@/components/AiPipeline";
 import { HeroType } from "@/components/HeroType";
 import { ArrowIcon, CodeIcon, DownloadIcon, ExternalIcon, MailIcon, PersonIcon, PlayIcon, PlayStoreIcon } from "@/components/icons";
-import { asset, links, playStore, projectLinks, shotNames, shotSize, wideShots, type ProjectId } from "@/site.config";
+import { asset, links, playStore, projectLinks, shorts, shotNames, shotSize, videos, wideShots, type ProjectId } from "@/site.config";
 
 /** Both theme variants render; CSS shows the one matching the active theme. Screens always match the page language. */
 function Shot({ id, i, lang, label, name }: { id: ProjectId; i: 0 | 1; lang: string; label: string; name: string }) {
@@ -20,6 +20,18 @@ function Shot({ id, i, lang, label, name }: { id: ProjectId; i: 0 | 1; lang: str
     <img key={theme} className={`shot-${theme}`} src={asset(`/screenshots/${id}-${shotLang}-${theme}-${shotNames[id][i]}.${ext}`)}
       width={w} height={h} alt={`${name} — ${label}`} loading="lazy" decoding="async" />
   ));
+}
+
+const watchUrl = (id: string) => `https://www.youtube.com/watch?v=${id}`;
+
+function VideoThumb({ id, length }: { id: string; length: string }) {
+  return (
+    <span className="cn-vid-img">
+      {/* eslint-disable-next-line @next/next/no-img-element -- static export, pre-sized images */}
+      <img src={asset(`/videos/${id}.webp`)} width={720} height={405} alt="" loading="lazy" decoding="async" />
+      <span>{length}</span>
+    </span>
+  );
 }
 
 function SectionHead({ slug, sub }: { slug: string; sub?: string }) {
@@ -38,7 +50,8 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   const c = (await getMessages()) as unknown as Content;
   const h = c.hero;
   const ar = locale === "ar";
-  const nav: [string, string][] = [["work", c.nav.work], ["ai", c.nav.ai], ["exp", c.nav.exp], ["skills", c.nav.skills], ["contact", c.nav.contact]];
+  const [latest, ...olderVideos] = videos;
+  const nav: [string, string][] = [["work", c.nav.work], ["ai", c.nav.ai], ["exp", c.nav.exp], ["skills", c.nav.skills], ["videos", c.nav.videos], ["contact", c.nav.contact]];
 
   return (
     <div className="cn">
@@ -162,6 +175,49 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
             </div>
           </section>
 
+          <section className="cn-sec" id="videos">
+            <SectionHead slug="youtube" sub={c.videos.title} />
+            <p className="cn-intro">{c.videos.intro}</p>
+            <h3 className="cn-vid-h">{c.videos.long}<span>{videos.length}</span></h3>
+            <div className="panel cn-vid">
+              <div>
+                <VideoThumb id={latest.id} length={latest.length} />
+                <div className="cn-vid-b">
+                  <p className="cn-tagline">{c.videos.latest}</p>
+                  <h4 lang="en" dir="ltr">{latest.title}</h4>
+                  <p className="mut">{c.videos.latestDesc}</p>
+                  <a className="cn-btn pri" href={watchUrl(latest.id)} target="_blank" rel="noopener noreferrer"><PlayIcon />{c.videos.watch}</a>
+                </div>
+              </div>
+              <ul className="cn-vid-list">
+                {olderVideos.map((v) => (
+                  <li key={v.id}>
+                    <a href={watchUrl(v.id)} target="_blank" rel="noopener noreferrer">
+                      <VideoThumb id={v.id} length={v.length} />
+                      <span lang="en" dir="ltr">{v.title}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <h3 className="cn-vid-h">{c.videos.shorts}<span>{shorts.length}</span></h3>
+            <ul className="cn-shorts">
+              {shorts.map((v) => (
+                <li key={v.id}>
+                  <a className="panel" href={`https://www.youtube.com/shorts/${v.id}`} target="_blank" rel="noopener noreferrer">
+                    {/* eslint-disable-next-line @next/next/no-img-element -- static export, pre-sized images */}
+                    <img src={asset(`/videos/${v.id}.webp`)} width={360} height={640} alt="" loading="lazy" decoding="async" />
+                    <span lang="en" dir="ltr">{v.title}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <div className="cn-ctas">
+              <a className="cn-btn pri" href={`${links.youtube}?sub_confirmation=1`} target="_blank" rel="noopener noreferrer"><PlayIcon />{c.videos.subscribe}</a>
+              <a className="cn-btn" href={links.youtube} target="_blank" rel="noopener noreferrer">{c.videos.channel}<ExternalIcon /></a>
+            </div>
+          </section>
+
           <section className="cn-sec" id="education">
             <SectionHead slug="education" sub={c.edu.title} />
             <div className="cn-edu">
@@ -187,6 +243,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
             <a className="cn-btn pri" href={links.email}><MailIcon />{c.contact.cta}</a>
             <a className="cn-btn" href={links.github} target="_blank" rel="noopener noreferrer"><CodeIcon />GitHub</a>
             <a className="cn-btn" href={links.linkedin} target="_blank" rel="noopener noreferrer"><PersonIcon />LinkedIn</a>
+            <a className="cn-btn" href={links.youtube} target="_blank" rel="noopener noreferrer"><PlayIcon />YouTube</a>
           </div>
           <div className="cn-foot"><span>{c.footer.rights}</span><span>{c.footer.built}</span></div>
         </div>

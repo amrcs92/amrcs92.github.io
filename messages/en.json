@@ -8,6 +8,7 @@
     "ai": "AI workflow",
     "exp": "Experience",
     "skills": "Skills",
+    "videos": "Videos",
     "contact": "Contact"
   },
   "ui": {
@@ -424,6 +425,17 @@
         "year": "2017"
       }
     ]
+  },
+  "videos": {
+    "title": "Programming and tech tips",
+    "intro": "I explain how software works, show the apps I build, and share quick tech tips.",
+    "long": "Long videos",
+    "shorts": "Shorts",
+    "latest": "Latest video",
+    "latestDesc": "A small Windows tray app that shows your Claude session and weekly limits without opening a browser.",
+    "watch": "Watch on YouTube",
+    "subscribe": "Subscribe",
+    "channel": "View channel"
   },
   "contact": {
     "kicker": "Contact",

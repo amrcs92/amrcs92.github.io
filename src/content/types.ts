@@ -9,7 +9,7 @@ export type Content = {
   dir: "ltr" | "rtl";
   other: string;
   otherCode: "en" | "ar";
-  nav: { work: string; ai: string; exp: string; skills: string; contact: string };
+  nav: { work: string; ai: string; exp: string; skills: string; videos: string; contact: string };
   ui: Record<"toDark" | "toLight" | "langAria" | "menu" | "built" | "how" | "apk" | "exe" | "video" | "play" | "code" | "view" | "present" | "email" | "top" | "screens" | "status" | "role" | "based" | "exp" | "stack" | "langs", string>;
   hero: Record<"first" | "last" | "name" | "short" | "mono" | "title" | "location" | "years" | "line" | "cv" | "github" | "contact" | "stack" | "langs" | "status", string>;
   work: { kicker: string; title: string; intro: string; crew: { cmd: string; rows: [string, string][] } };
@@ -18,6 +18,7 @@ export type Content = {
   exp: { kicker: string; title: string; jobs: string; items: { slug?: string; org: string; role: string; from: string; to: string; y: string; points: string[]; gallery?: Gallery }[] };
   skills: { kicker: string; title: string; groups: string[]; items: string[][] };
   edu: { kicker: string; title: string; items: { degree: string; school: string; year: string }[] };
+  videos: Record<"title" | "intro" | "long" | "shorts" | "latest" | "latestDesc" | "watch" | "subscribe" | "channel", string>;
   contact: { kicker: string; title: string; line: string; cta: string };
   footer: { rights: string; built: string };
 };
