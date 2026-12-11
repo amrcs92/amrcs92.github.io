@@ -80,9 +80,9 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
               <p className="cn-prompt" dir="ltr"><span>amr@egypt</span>:<span className="acc">~$ whoami</span></p>
               <HeroType name={h.name} title={h.title} line={h.line} />
               <div className="cn-ctas">
-                <a className="cn-btn pri" href={links.cv} download><DownloadIcon />{h.cv}</a>
+                <a className="cn-btn pri" href="#contact"><MailIcon />{h.contact}</a>
+                <a className="cn-btn" href={links.cv} download><DownloadIcon />{h.cv}</a>
                 <a className="cn-btn" href={links.github} target="_blank" rel="noopener noreferrer"><CodeIcon />{h.github}<ExternalIcon /></a>
-                <a className="cn-btn" href="#contact"><MailIcon />{h.contact}</a>
               </div>
             </div>
             <aside className="panel cn-kv" aria-label="Summary">
