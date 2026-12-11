@@ -9,8 +9,9 @@ import { themeScript } from "@/components/ThemeToggle";
 import { basePath, siteUrl } from "@/site.config";
 import type { Content } from "@/content/types";
 
-const plexSans = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-plex-sans", display: "swap" });
-const plexMono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-plex-mono", display: "swap" });
+// No automatic fallback on the Latin fonts: it is Arial, which has Arabic letters and would be used before Plex Arabic.
+const plexSans = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-plex-sans", display: "swap", adjustFontFallback: false });
+const plexMono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-plex-mono", display: "swap", adjustFontFallback: false });
 const plexArabic = IBM_Plex_Sans_Arabic({ subsets: ["arabic"], weight: ["400", "500", "600", "700"], variable: "--font-plex-arabic", display: "swap" });
 
 export function generateStaticParams() {
