@@ -6,7 +6,7 @@
 
 5+ years building scalable web applications and APIs, and directing AI to ship beyond my own stack.
 
-[**View the portfolio →**](https://amrcs92.github.io/) · [English](https://amrcs92.github.io/en/) · [العربية](https://amrcs92.github.io/ar/) · [Download CV](https://amrcs92.github.io/cv/amr-ashraf-serag-eldin-cv.pdf)
+[**View the portfolio →**](https://amrashraf.dev/) · [English](https://amrashraf.dev/en/) · [العربية](https://amrashraf.dev/ar/) · [Download CV](https://amrashraf.dev/cv/amr-ashraf-serag-eldin-cv.pdf)
 
 [amrcs1992@gmail.com](mailto:amrcs1992@gmail.com) · [LinkedIn](https://www.linkedin.com/in/amrashrafserageldin92) · [GitHub](https://github.com/amrcs92)
 
@@ -49,7 +49,7 @@ A private, offline medication reminder for Android. Real full-screen alarms keep
 </p>
 
 **Built with:** Expo · React Native · Kotlin · SQLite  
-[Project site](https://amrcs92.github.io/dawa2-site/) · [Download APK](https://github.com/amrcs92/dawa2-site/releases/latest/download/dawa2.apk)
+[Project site](https://amrashraf.dev/dawa2-site/) · [Download APK](https://github.com/amrcs92/dawa2-site/releases/latest/download/dawa2.apk)
 
 ### Fakkerni · فكّرني — *Everything that matters, on time.*
 
@@ -62,7 +62,7 @@ An Arabic-first alarm and reminder app. Reminders that ring offline, medication 
 </p>
 
 **Built with:** Expo · React Native · Kotlin · SQLite  
-[Project site](https://amrcs92.github.io/fakkerni-site/) · [Download APK](https://github.com/amrcs92/fakkerni-site/releases/latest/download/fakkerni.apk)
+[Project site](https://amrashraf.dev/fakkerni-site/) · [Download APK](https://github.com/amrcs92/fakkerni-site/releases/latest/download/fakkerni.apk)
 
 ## How I work with AI
 
@@ -87,7 +87,7 @@ A deliberate workflow, not autocomplete. I own the product decisions; AI impleme
 
 Highlights at Monglish & Edulixa360: a Commerce API (Laravel, Redis, Stripe, Swagger, Sentry) · a multi-platform admin dashboard with RBAC and OpenAI integration · a real-time internal system on Laravel Reverb + Next.js · a Marketing Calendar synced with Microsoft Graph / Office 365 · the Monglish and Edulixa360 websites (Next.js, Strapi, next-intl, shadcn/ui).
 
-The full history is in the [portfolio](https://amrcs92.github.io/en/#exp) and the [CV](https://amrcs92.github.io/cv/amr-ashraf-serag-eldin-cv.pdf).
+The full history is in the [portfolio](https://amrashraf.dev/en/#exp) and the [CV](https://amrashraf.dev/cv/amr-ashraf-serag-eldin-cv.pdf).
 
 ## Skills
 
@@ -108,9 +108,9 @@ The portfolio is itself a small piece of work:
 - **Light and dark.** It follows the visitor's system setting, remembers their choice, and has no flash of the wrong theme on load.
 - **Screenshots that match.** Each app shows its Arabic or English, light or dark screens to match how you're viewing the site.
 - **Nano particle hero.** A dependency-free canvas field reacts to the cursor and springs back. It never blocks clicks or text selection, pauses when off-screen, thins out on phones, and stays still for reduced-motion users.
-- **Static and fast.** It's a Next.js static export served by GitHub Pages, with no backend.
+- **Static and fast.** It's a Next.js static export served by Hetzner, with no backend.
 
-**Stack:** Next.js (App Router) · TypeScript · Tailwind CSS · next-intl · GitHub Actions → GitHub Pages
+**Stack:** Next.js (App Router) · TypeScript · Tailwind CSS · next-intl · GitHub Actions → Hetzner
 
 <details>
 <summary><b>Maintaining the site</b></summary>

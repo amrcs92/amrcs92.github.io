@@ -7,7 +7,7 @@ import { basePath } from "./src/site.config";
 const intlRequestConfig = "./src/i18n/request.ts";
 
 const nextConfig: NextConfig = {
-  // Static HTML for GitHub Pages: one folder per locale at the site root.
+  // Static HTML for Hetzner: one folder per locale at the site root.
   output: "export",
   basePath,
   trailingSlash: true,
@@ -27,7 +27,10 @@ const nextConfig: NextConfig = {
   },
   webpack(config) {
     config.resolve ??= {};
-    config.resolve.alias = { ...config.resolve.alias, "next-intl/config": path.resolve(intlRequestConfig) };
+    config.resolve.alias = {
+      ...config.resolve.alias,
+      "next-intl/config": path.resolve(intlRequestConfig),
+    };
     return config;
   },
 };
