@@ -22,7 +22,7 @@ I'm bilingual, and I build bilingual: Arabic and English, right-to-left done pro
 
 ## Featured work
 
-A web store in my own stack, and two Android apps I designed, directed and shipped end to end.
+Two web apps in my own stack, and two Android apps I designed, directed and shipped end to end.
 
 ### Cartopia · كارتوبيا — *An online store where the money always adds up.*
 
@@ -35,6 +35,18 @@ An online store with a wallet, card and PayPal checkout, and an admin back offic
 
 **Built with:** Laravel 13 · Vue 3 · Inertia · Tailwind · Filament · Stripe · PayPal · Pest  
 [Watch the 90-second tour](https://youtu.be/kiOWb290oNQ) · [Source on GitHub](https://github.com/amrcs92/cartopia)
+
+### Mizan · ميزان — *Know what's paid, and what's still owed.*
+
+Invoicing, installments and collections for businesses that get paid over time, like training centers, academies and agencies. Invoices are paid in full or in up to six installments, payments are matched to them, and reports show what's late. English and Arabic with a full right-to-left layout, light and dark, many currencies that are never added together, roles checked on the server and an activity log that can't be edited. Money is stored in whole minor units, and feature tests run in CI on every push.
+
+<p>
+  <img src="public/screenshots/mizan-en-light-dashboard.webp" width="400" alt="Mizan — the dashboard">
+  <img src="public/screenshots/mizan-en-light-invoice-detail.webp" width="400" alt="Mizan — an invoice with its installments">
+</p>
+
+**Built with:** Laravel 12 · Blade · Tailwind · Alpine.js · Chart.js · PHPUnit  
+[Website](https://amrcs92.github.io/mizan-site/) · Source on request
 
 > **Built with AI, said plainly.** I'm a web developer. These apps were built through an AI-directed workflow, not by hand-writing React Native or Kotlin. I wrote the specs, chose the designs, directed the implementation, tested on real phones, and decided what shipped. My hands-on stack is Laravel and Next.js.
 

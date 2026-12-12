@@ -54,8 +54,8 @@
   },
   "work": {
     "kicker": "Featured work",
-    "title": "A web store, two Android apps and a Windows tool, shipped end to end.",
-    "intro": "I designed, directed and shipped all four. Cartopia is in my own stack, Laravel and Vue. The apps are outside it, so I built them through an AI-directed workflow — not hand-coded React Native or Python — and I say so up front.",
+    "title": "Two web apps, two Android apps and a Windows tool, shipped end to end.",
+    "intro": "I designed, directed and shipped all five. Cartopia and Mizan are in my own stack, Laravel. The apps are outside it, so I built them through an AI-directed workflow — not hand-coded React Native or Python — and I say so up front.",
     "crew": {
       "cmd": "git shortlog --team",
       "rows": [
@@ -100,6 +100,28 @@
         "PayPal",
         "Filament",
         "Pest"
+      ]
+    },
+    {
+      "id": "mizan",
+      "name": "Mizan",
+      "alt": "ميزان",
+      "color": "#0F766E",
+      "tagline": "Know what's paid, and what's still owed.",
+      "desc": "Invoicing, installments and collections for businesses that get paid over time, like training centers, academies and agencies. Invoices are paid in full or in up to six installments, payments are matched to them, and reports show what's late. English and Arabic, light and dark, many currencies, and roles checked on the server.",
+      "status": "Web · source on request",
+      "how": "In my own stack, with the same workflow: Claude Code for the build, money stored in whole minor units so nothing rounds, and feature tests plus CI checking every push.",
+      "shots": [
+        "Dashboard",
+        "Invoice with its installments"
+      ],
+      "tags": [
+        "Laravel",
+        "Blade",
+        "Tailwind",
+        "Alpine.js",
+        "Chart.js",
+        "PHPUnit"
       ]
     },
     {

@@ -14,7 +14,8 @@ import { asset, links, playStore, projectLinks, shorts, shotNames, shotSize, vid
 /** Both theme variants render; CSS shows the one matching the active theme. Screens always match the page language. */
 function Shot({ id, i, lang, label, name }: { id: ProjectId; i: 0 | 1; lang: string; label: string; name: string }) {
   const [w, h] = shotSize[id];
-  const [shotLang, ext] = wideShots[id] ? ["en", "webp"] : [lang, "png"];
+  const shotLang = wideShots[id] === "en" ? "en" : lang;
+  const ext = wideShots[id] ? "webp" : "png";
   return (["light", "dark"] as const).map((theme) => (
     // eslint-disable-next-line @next/next/no-img-element -- static export, pre-sized images
     <img key={theme} className={`shot-${theme}`} src={asset(`/screenshots/${id}-${shotLang}-${theme}-${shotNames[id][i]}.${ext}`)}
@@ -135,12 +136,14 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
                       <div className="cn-ctas">
                         {pl.kind === "video" ? (
                           <a className="cn-btn pri" href={pl.apk} target="_blank" rel="noopener noreferrer"><PlayIcon />{c.ui.video}</a>
-                        ) : pl.kind === "play" ? (
+                        ) : pl.kind === "play" && pl.apk ? (
                           <a className="cn-btn pri" href={playStore(pl.apk, locale)} target="_blank" rel="noopener noreferrer"><PlayStoreIcon />{c.ui.play}</a>
+                        ) : pl.kind === "site" && pl.view ? (
+                          <a className="cn-btn pri" href={pl.view[locale as "en" | "ar"]} target="_blank" rel="noopener noreferrer">{c.ui.view}<ArrowIcon /></a>
                         ) : (
                           <a className="cn-btn pri" href={pl.apk}><DownloadIcon />{pl.kind === "exe" ? c.ui.exe : c.ui.apk}</a>
                         )}
-                        {pl.view && (
+                        {pl.view && pl.kind !== "site" && (
                           <a className="cn-btn" href={pl.view[locale as "en" | "ar"]} target="_blank" rel="noopener noreferrer">{pl.code ? c.ui.code : c.ui.view}{pl.code ? <ExternalIcon /> : <ArrowIcon />}</a>
                         )}
                       </div>

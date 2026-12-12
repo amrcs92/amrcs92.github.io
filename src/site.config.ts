@@ -53,18 +53,22 @@ export const shorts: { id: string; title: string }[] = [
 /** Each app has its own public site; its latest release carries the APK (the app repos themselves are private). */
 const apk = (repo: string, file: string) => `https://github.com/amrcs92/${repo}/releases/latest/download/${file}`;
 
-export type ProjectId = "cartopia" | "dawa2" | "fakkerni" | "claude-usage-tray";
+export type ProjectId = "cartopia" | "mizan" | "dawa2" | "fakkerni" | "claude-usage-tray";
 
 /** A Google Play listing, with the store page in the reader's language. */
 export const playStore = (pkg: string, lang: string) => `https://play.google.com/store/apps/details?id=${pkg}&hl=${lang}`;
 
-/** `apk` is the main button: a download (an .exe when `kind` is "exe"), a video tour when `kind` is "video", or the Play package name when `kind` is "play"; `view` is the project site, or the source repo when `code` is set. */
-export const projectLinks: Record<ProjectId, { apk: string; kind?: "exe" | "video" | "play"; code?: boolean; view?: { en: string; ar: string } }> = {
+/** `apk` is the main button: a download (an .exe when `kind` is "exe"), a video tour when `kind` is "video", the Play package name when `kind` is "play", or none when `kind` is "site", where the project site in `view` is the main button; `view` is the project site, or the source repo when `code` is set. */
+export const projectLinks: Record<ProjectId, { apk?: string; kind?: "exe" | "video" | "play" | "site"; code?: boolean; view?: { en: string; ar: string } }> = {
   cartopia: {
     apk: "https://youtu.be/kiOWb290oNQ",
     kind: "video",
     code: true,
     view: { en: "https://github.com/amrcs92/cartopia", ar: "https://github.com/amrcs92/cartopia" },
+  },
+  mizan: {
+    kind: "site",
+    view: { en: "https://amrcs92.github.io/mizan-site/", ar: "https://amrcs92.github.io/mizan-site/ar/" },
   },
   dawa2: {
     apk: apk("dawa2-site", "dawa2.apk"),
@@ -83,8 +87,8 @@ export const projectLinks: Record<ProjectId, { apk: string; kind?: "exe" | "vide
   },
 };
 
-export const shotSize: Record<ProjectId, [number, number]> = { cartopia: [1200, 750], dawa2: [540, 1125], fakkerni: [540, 1200], "claude-usage-tray": [364, 541] };
-export const shotNames: Record<ProjectId, [string, string]> = { cartopia: ["shop", "checkout"], dawa2: ["today", "alarm"], fakkerni: ["home", "medication"], "claude-usage-tray": ["dashboard", "dashboard-high"] };
+export const shotSize: Record<ProjectId, [number, number]> = { cartopia: [1200, 750], mizan: [1200, 750], dawa2: [540, 1125], fakkerni: [540, 1200], "claude-usage-tray": [364, 541] };
+export const shotNames: Record<ProjectId, [string, string]> = { cartopia: ["shop", "checkout"], mizan: ["dashboard", "invoice-detail"], dawa2: ["today", "alarm"], fakkerni: ["home", "medication"], "claude-usage-tray": ["dashboard", "dashboard-high"] };
 
-/** Web projects: landscape .webp screens of an English-only UI, stacked instead of side by side. */
-export const wideShots: Partial<Record<ProjectId, true>> = { cartopia: true };
+/** Web projects: landscape .webp screens, stacked instead of side by side. "en" when the UI is English only, "both" when there are screens per language. */
+export const wideShots: Partial<Record<ProjectId, "en" | "both">> = { cartopia: "en", mizan: "both" };
