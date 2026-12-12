@@ -9,14 +9,14 @@ import { ExperienceSwitcher } from "@/components/ExperienceSwitcher";
 import { AiPipeline } from "@/components/AiPipeline";
 import { HeroType } from "@/components/HeroType";
 import { ArrowIcon, CodeIcon, DownloadIcon, ExternalIcon, MailIcon, PersonIcon, PlayIcon, PlayStoreIcon, EyeIcon } from "@/components/icons";
-import { asset, links, playStore, projectLinks, shorts, shotNames, shotSize, videos, viewsBadgeFrom, wideShots, type ProjectId } from "@/site.config";
+import { asset, links, playStore, projectLinks, shorts, shotNames, shotSize, videos, viewsBadgeFrom, wideShots, shotLangOnly, webpShots, type ProjectId } from "@/site.config";
 import ytStats from "@/youtube-stats.json";
 
 /** Both theme variants render; CSS shows the one matching the active theme. Screens always match the page language. */
 function Shot({ id, i, lang, label, name }: { id: ProjectId; i: 0 | 1; lang: string; label: string; name: string }) {
   const [w, h] = shotSize[id];
-  const shotLang = wideShots[id] === "en" ? "en" : lang;
-  const ext = wideShots[id] ? "webp" : "png";
+  const shotLang = shotLangOnly[id] ?? (wideShots[id] === "en" ? "en" : lang);
+  const ext = webpShots.includes(id) ? "webp" : "png";
   return (["light", "dark"] as const).map((theme) => (
     // eslint-disable-next-line @next/next/no-img-element -- static export, pre-sized images
     <img key={theme} className={`shot-${theme}`} src={asset(`/screenshots/${id}-${shotLang}-${theme}-${shotNames[id][i]}.${ext}`)}
@@ -133,7 +133,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
                     {/* eslint-disable-next-line @next/next/no-img-element -- static export */}
                     <img src={asset(`/apps/${p.id}.png`)} alt="" width={26} height={26} />
                     <span className="path" dir="ltr">amrcs92/<b>{p.id}</b></span>
-                    <span className="st"><span className="cn-dot" />{p.status}</span>
+                    <span className="st"><span className={projectLinks[p.id].kind === "soon" ? "cn-dot soon" : "cn-dot"} />{p.status}</span>
                   </div>
                   <div className="cn-repo-b">
                     <div className={wideShots[p.id] ? "cn-shots wide" : "cn-shots"}>
@@ -153,6 +153,8 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
                           <a className="cn-btn pri" href={pl.apk} target="_blank" rel="noopener noreferrer"><PlayIcon />{c.ui.video}</a>
                         ) : pl.kind === "play" && pl.apk ? (
                           <a className="cn-btn pri" href={playStore(pl.apk, locale)} target="_blank" rel="noopener noreferrer"><PlayStoreIcon />{c.ui.play}</a>
+                        ) : pl.kind === "soon" ? (
+                          <span className="cn-btn pri soon" aria-disabled="true"><PlayStoreIcon />{c.ui.soon}</span>
                         ) : pl.kind === "site" && pl.view ? (
                           <a className="cn-btn pri" href={pl.view[locale as "en" | "ar"]} target="_blank" rel="noopener noreferrer">{c.ui.view}<ArrowIcon /></a>
                         ) : (

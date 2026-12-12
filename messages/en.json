@@ -33,7 +33,8 @@
     "exe": "Download for Windows",
     "code": "View code",
     "video": "Watch the tour",
-    "play": "Get it on Google Play"
+    "play": "Get it on Google Play",
+    "soon": "Coming soon to Google Play"
   },
   "hero": {
     "first": "Amr Ashraf",
@@ -54,8 +55,8 @@
   },
   "work": {
     "kicker": "Featured work",
-    "title": "Two web apps, two Android apps and a Windows tool, shipped end to end.",
-    "intro": "I designed, directed and shipped all five. Cartopia and Mizan are in my own stack, Laravel. The apps are outside it, so I built them through an AI-directed workflow — not hand-coded React Native or Python — and I say so up front.",
+    "title": "Two web apps, three Android apps and a Windows tool, shipped end to end.",
+    "intro": "I designed, directed and shipped all six. Cartopia and Mizan are in my own stack, Laravel. The apps are outside it, so I built them through an AI-directed workflow — not hand-coded React Native, Kotlin or Python — and I say so up front.",
     "crew": {
       "cmd": "git shortlog --team",
       "rows": [
@@ -162,6 +163,26 @@
         "React Native",
         "Kotlin",
         "SQLite"
+      ]
+    },
+    {
+      "id": "zukhr",
+      "name": "Zukhr",
+      "alt": "ذُخر",
+      "color": "#0F4C3A",
+      "tagline": "Authentic azkar, from waking to sleep.",
+      "desc": "An Arabic azkar app for Android. Your day as a timeline of azkar, a tasbeeh counter, spoken reminders and the azan, with prayer times worked out on the phone, offline. It shows only authentic texts, each with its source and grade.",
+      "status": "Android · Coming soon to Google Play",
+      "how": "Native this time: Kotlin and Jetpack Compose, built with Claude Code from my specs and mockups, with 859 unit tests. I chose every feature and tested it on my phone.",
+      "shots": [
+        "Home: the day's azkar",
+        "Focus reader"
+      ],
+      "tags": [
+        "Kotlin",
+        "Jetpack Compose",
+        "Room",
+        "DataStore"
       ]
     },
     {

@@ -22,7 +22,7 @@ I'm bilingual, and I build bilingual: Arabic and English, right-to-left done pro
 
 ## Featured work
 
-Two web apps in my own stack, and two Android apps I designed, directed and shipped end to end.
+Two web apps in my own stack, and three Android apps I designed, directed and shipped end to end.
 
 ### Cartopia · كارتوبيا — *An online store where the money always adds up.*
 
@@ -46,7 +46,7 @@ Invoicing, installments and collections for businesses that get paid over time, 
 </p>
 
 **Built with:** Laravel 12 · Blade · Tailwind · Alpine.js · Chart.js · PHPUnit  
-[Website](https://amrcs92.github.io/mizan-site/) · Source on request
+[Watch the full tour](https://youtu.be/MKD0owQHMmY) · [Website](https://amrashraf.dev/mizan-site/) · Source on request
 
 > **Built with AI, said plainly.** I'm a web developer. These apps were built through an AI-directed workflow, not by hand-writing React Native or Kotlin. I wrote the specs, chose the designs, directed the implementation, tested on real phones, and decided what shipped. My hands-on stack is Laravel and Next.js.
 
@@ -65,7 +65,7 @@ A private, offline medication reminder for Android. Real full-screen alarms keep
 
 ### Fakkerni · فكّرني — *Everything that matters, on time.*
 
-An Arabic-first alarm and reminder app. Reminders that ring offline, medication with dose tracking and refills, and encrypted backups to Google Drive. Right-to-left throughout. Being prepared for Google Play.
+An Arabic-first alarm and reminder app. Reminders that ring offline, medication with dose tracking and refills, and encrypted backups to Google Drive. Right-to-left throughout. Live on Google Play.
 
 <p>
   <img src="public/screenshots/fakkerni-ar-dark-home.png" width="200" alt="Fakkerni — reminders home (Arabic, dark)">
@@ -74,7 +74,20 @@ An Arabic-first alarm and reminder app. Reminders that ring offline, medication 
 </p>
 
 **Built with:** Expo · React Native · Kotlin · SQLite  
-[Project site](https://amrashraf.dev/fakkerni-site/) · [Download APK](https://github.com/amrcs92/fakkerni-site/releases/latest/download/fakkerni.apk)
+[Project site](https://amrashraf.dev/fakkerni-site/) · [Get it on Google Play](https://play.google.com/store/apps/details?id=com.amrcs92.fakkerni)
+
+### Zukhr · ذُخر — *Authentic azkar, from waking to sleep.*
+
+An Arabic azkar app for Android. The day as a timeline of azkar, a tasbeeh counter, spoken reminders and the azan, with prayer times worked out on the phone, offline. Only authentic texts, each with its source and grade. Native Kotlin and Jetpack Compose, with 859 unit tests. Coming soon to Google Play.
+
+<p>
+  <img src="public/screenshots/zukhr-ar-light-home.webp" width="200" alt="Zukhr — home with the day's azkar (light)">
+  <img src="public/screenshots/zukhr-ar-dark-home.webp" width="200" alt="Zukhr — home with the day's azkar (dark)">
+  <img src="public/screenshots/zukhr-ar-light-reader.webp" width="200" alt="Zukhr — the focus reader (light)">
+</p>
+
+**Built with:** Kotlin · Jetpack Compose · Room · DataStore  
+[Project site](https://amrashraf.dev/zukhr-site/)
 
 ## How I work with AI
 
