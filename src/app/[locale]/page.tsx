@@ -143,6 +143,9 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
                         ) : (
                           <a className="cn-btn pri" href={pl.apk}><DownloadIcon />{pl.kind === "exe" ? c.ui.exe : c.ui.apk}</a>
                         )}
+                        {pl.kind === "site" && pl.video && (
+                          <a className="cn-btn" href={pl.video} target="_blank" rel="noopener noreferrer"><PlayIcon />{c.ui.video}</a>
+                        )}
                         {pl.view && pl.kind !== "site" && (
                           <a className="cn-btn" href={pl.view[locale as "en" | "ar"]} target="_blank" rel="noopener noreferrer">{pl.code ? c.ui.code : c.ui.view}{pl.code ? <ExternalIcon /> : <ArrowIcon />}</a>
                         )}
