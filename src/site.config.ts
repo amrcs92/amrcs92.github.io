@@ -14,8 +14,12 @@ export const links = {
   cv: asset("/cv/amr-ashraf-serag-eldin-cv.pdf"),
 };
 
+/** View counts and the subscriber count come from src/youtube-stats.json (npm run yt-stats). Videos with at least this many views show their count. */
+export const viewsBadgeFrom = 1000;
+
 /** YouTube videos on programming and tech, newest first (no gaming). The first one is featured, described by `videos.latestDesc` in the messages. Thumbnails: /videos/{id}.webp, 16:9. */
 export const videos: { id: string; title: string; length: string }[] = [
+  { id: "MKD0owQHMmY", title: "I Built an Invoicing App for Businesses Paid in Installments (Full Tour)", length: "3:56" },
   { id: "PGyADqEDJLU", title: "I Built a Windows App So I Never Hit My Claude Limit Blind", length: "7:47" },
   { id: "8g8dZRrNlOU", title: "USB-C Doesn't Mean Fast Charging: Check This Before You Buy", length: "0:39" },
   { id: "py0eB6iO38c", title: "AI Skills, MCP, Connectors & Plugins Explained — The New Way to Use AI", length: "8:07" },
@@ -26,7 +30,7 @@ export const videos: { id: string; title: string; length: string }[] = [
   { id: "6Zz4IZbI_J0", title: "Stop Missing Your Meds: Fakkerni | فكرني لتنظيم مواعيدك", length: "1:14" },
 ];
 
-/** YouTube Shorts, newest first. Thumbnails: /videos/{id}.webp, 9:16. */
+/** YouTube Shorts, newest first (the page shows them most viewed first). Thumbnails: /videos/{id}.webp, 9:16. */
 export const shorts: { id: string; title: string }[] = [
   { id: "s1oq8qTybTg", title: "I Built an App So I Never Hit My Claude Limit Blind" },
   { id: "9vg4gziMo9g", title: "5 Visual Studio Code Shortcuts You'll Use Every Day" },

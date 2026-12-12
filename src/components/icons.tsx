@@ -14,6 +14,7 @@ export const ExternalIcon = () => <Svg flip><path d="M7 17 17 7M8 7h9v9" /></Svg
 export const DownloadIcon = () => <Svg><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></Svg>;
 export const MailIcon = () => <Svg><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></Svg>;
 export const PlayIcon = () => <Svg><path d="M8 5.5v13l10-6.5z" /></Svg>;
+export const EyeIcon = () => <Svg><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" /><circle cx="12" cy="12" r="3" /></Svg>;
 export const PlayStoreIcon = () => <Svg><path d="M5.5 3.8v16.4L19 12z" /><path d="M5.5 3.8 15 15.2M5.5 20.2 15 8.8" /></Svg>;
 export const CodeIcon = () => <Svg><path d="m8 8-4 4 4 4M16 8l4 4-4 4" /></Svg>;
 export const PersonIcon = () => <Svg><circle cx="12" cy="8" r="3.5" /><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5" /></Svg>;

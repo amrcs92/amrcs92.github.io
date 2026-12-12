@@ -8,8 +8,9 @@ import { ThemeToggle } from "@/components/ThemeToggle";
 import { ExperienceSwitcher } from "@/components/ExperienceSwitcher";
 import { AiPipeline } from "@/components/AiPipeline";
 import { HeroType } from "@/components/HeroType";
-import { ArrowIcon, CodeIcon, DownloadIcon, ExternalIcon, MailIcon, PersonIcon, PlayIcon, PlayStoreIcon } from "@/components/icons";
-import { asset, links, playStore, projectLinks, shorts, shotNames, shotSize, videos, wideShots, type ProjectId } from "@/site.config";
+import { ArrowIcon, CodeIcon, DownloadIcon, ExternalIcon, MailIcon, PersonIcon, PlayIcon, PlayStoreIcon, EyeIcon } from "@/components/icons";
+import { asset, links, playStore, projectLinks, shorts, shotNames, shotSize, videos, viewsBadgeFrom, wideShots, type ProjectId } from "@/site.config";
+import ytStats from "@/youtube-stats.json";
 
 /** Both theme variants render; CSS shows the one matching the active theme. Screens always match the page language. */
 function Shot({ id, i, lang, label, name }: { id: ProjectId; i: 0 | 1; lang: string; label: string; name: string }) {
@@ -25,12 +26,22 @@ function Shot({ id, i, lang, label, name }: { id: ProjectId; i: 0 | 1; lang: str
 
 const watchUrl = (id: string) => `https://www.youtube.com/watch?v=${id}`;
 
-function VideoThumb({ id, length }: { id: string; length: string }) {
+const viewCounts: Record<string, number> = ytStats.views;
+const viewsOf = (id: string) => viewCounts[id] ?? 0;
+
+/** "6.8K views" on a thumbnail, only for videos with at least viewsBadgeFrom views. */
+function ViewsBadge({ id, fmt, label, inline }: { id: string; fmt: Intl.NumberFormat; label: string; inline?: boolean }) {
+  const n = viewsOf(id);
+  return n >= viewsBadgeFrom ? <span className={inline ? "cn-views-line" : "cn-views"}><EyeIcon />{fmt.format(n)} {label}</span> : null;
+}
+
+function VideoThumb({ id, length, badge }: { id: string; length: string; badge?: React.ReactNode }) {
   return (
     <span className="cn-vid-img">
       {/* eslint-disable-next-line @next/next/no-img-element -- static export, pre-sized images */}
       <img src={asset(`/videos/${id}.webp`)} width={720} height={405} alt="" loading="lazy" decoding="async" />
       <span>{length}</span>
+      {badge}
     </span>
   );
 }
@@ -52,6 +63,10 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   const h = c.hero;
   const ar = locale === "ar";
   const [latest, ...olderVideos] = videos;
+  const compact = (digits: number) => new Intl.NumberFormat(locale, { notation: "compact", maximumFractionDigits: digits, numberingSystem: "latn" });
+  const fmtViews = compact(1);
+  const shortsByViews = [...shorts].sort((a, b) => viewsOf(b.id) - viewsOf(a.id));
+  const totalViews = [...videos, ...shorts].reduce((sum, v) => sum + viewsOf(v.id), 0);
   const nav: [string, string][] = [["work", c.nav.work], ["ai", c.nav.ai], ["exp", c.nav.exp], ["skills", c.nav.skills], ["videos", c.nav.videos], ["contact", c.nav.contact]];
 
   return (
@@ -184,10 +199,15 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
           <section className="cn-sec" id="videos">
             <SectionHead slug="youtube" sub={c.videos.title} />
             <p className="cn-intro">{c.videos.intro}</p>
+            <ul className="cn-yt-stats">
+              <li><b>{compact(2).format(ytStats.subscribers)}</b>{c.videos.subscribers}</li>
+              <li><b>{fmtViews.format(totalViews)}</b>{c.videos.views}</li>
+              <li><b>{videos.length + shorts.length}</b>{c.videos.count}</li>
+            </ul>
             <h3 className="cn-vid-h">{c.videos.long}<span>{videos.length}</span></h3>
             <div className="panel cn-vid">
               <div>
-                <VideoThumb id={latest.id} length={latest.length} />
+                <VideoThumb id={latest.id} length={latest.length} badge={<ViewsBadge id={latest.id} fmt={fmtViews} label={c.videos.views} />} />
                 <div className="cn-vid-b">
                   <p className="cn-tagline">{c.videos.latest}</p>
                   <h4 lang="en" dir="ltr">{latest.title}</h4>
@@ -200,7 +220,10 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
                   <li key={v.id}>
                     <a href={watchUrl(v.id)} target="_blank" rel="noopener noreferrer">
                       <VideoThumb id={v.id} length={v.length} />
-                      <span lang="en" dir="ltr">{v.title}</span>
+                      <span className="cn-vid-t">
+                        <span lang="en" dir="ltr">{v.title}</span>
+                        <ViewsBadge id={v.id} fmt={fmtViews} label={c.videos.views} inline />
+                      </span>
                     </a>
                   </li>
                 ))}
@@ -208,11 +231,14 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
             </div>
             <h3 className="cn-vid-h">{c.videos.shorts}<span>{shorts.length}</span></h3>
             <ul className="cn-shorts">
-              {shorts.map((v) => (
+              {shortsByViews.map((v) => (
                 <li key={v.id}>
                   <a className="panel" href={`https://www.youtube.com/shorts/${v.id}`} target="_blank" rel="noopener noreferrer">
-                    {/* eslint-disable-next-line @next/next/no-img-element -- static export, pre-sized images */}
-                    <img src={asset(`/videos/${v.id}.webp`)} width={360} height={640} alt="" loading="lazy" decoding="async" />
+                    <span className="cn-short-img">
+                      {/* eslint-disable-next-line @next/next/no-img-element -- static export, pre-sized images */}
+                      <img src={asset(`/videos/${v.id}.webp`)} width={360} height={640} alt="" loading="lazy" decoding="async" />
+                      <ViewsBadge id={v.id} fmt={fmtViews} label={c.videos.views} />
+                    </span>
                     <span lang="en" dir="ltr">{v.title}</span>
                   </a>
                 </li>

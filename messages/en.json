@@ -454,10 +454,13 @@
     "long": "Long videos",
     "shorts": "Shorts",
     "latest": "Latest video",
-    "latestDesc": "A small Windows tray app that shows your Claude session and weekly limits without opening a browser.",
+    "latestDesc": "Mizan, my Laravel app for invoices, installments and collections in English and Arabic, in a full tour.",
     "watch": "Watch on YouTube",
     "subscribe": "Subscribe",
-    "channel": "View channel"
+    "channel": "View channel",
+    "subscribers": "subscribers",
+    "views": "views",
+    "count": "videos"
   },
   "contact": {
     "kicker": "Contact",

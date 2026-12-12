@@ -197,6 +197,16 @@ html[lang="ar"] .cn-name { letter-spacing: 0; line-height: 1.3; font-weight: 700
 .cn-vid-img { position: relative; display: block; }
 .cn-vid-img img { display: block; width: 100%; height: auto; }
 .cn-vid-img span { position: absolute; right: 8px; bottom: 8px; padding: 3px 6px; border-radius: var(--radius-sm); background: rgb(0 0 0 / .82); color: #fff; font: 500 12px/1.2 var(--font-cn-mono); }
+.cn-yt-stats { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 var(--space-6); padding: 0; }
+.cn-yt-stats li { display: flex; align-items: baseline; gap: 8px; padding: 10px 16px; border: 1px solid var(--cn-line); border-radius: var(--radius-md); background: var(--cn-surface); color: var(--cn-muted); font-size: 14px; }
+.cn-yt-stats b { color: var(--cn-ink); font: 600 24px/1 var(--font-cn-mono); }
+.cn-views { position: absolute; left: 8px; top: 8px; display: inline-flex; align-items: center; gap: 4px; padding: 3px 7px; border-radius: var(--radius-sm); background: rgb(0 0 0 / .82); color: #fff; font: 500 12px/1.2 var(--font-cn-mono); }
+.cn-views svg { width: 13px; height: 13px; }
+.cn-vid-img .cn-views { right: auto; bottom: auto; }
+.cn-short-img { position: relative; display: block; }
+.cn-vid-t > [lang] { display: block; text-align: left; }
+.cn-views-line { display: inline-flex; align-items: center; gap: 4px; margin-top: 4px; color: var(--cn-accent); font: 500 12px/1.2 var(--font-cn-mono); }
+.cn-views-line svg { width: 13px; height: 13px; }
 .cn-vid-b { padding: 18px; }
 .cn-vid-b .cn-tagline { margin: 0 0 6px; }
 .cn-vid-b h4 { margin: 0; font-size: 22px; font-weight: 600; line-height: 1.3; text-align: left; }
