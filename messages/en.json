@@ -485,7 +485,9 @@
     "channel": "View channel",
     "subscribers": "subscribers",
     "views": "views",
-    "count": "videos"
+    "count": "videos",
+    "prev": "Previous shorts",
+    "next": "Next shorts"
   },
   "contact": {
     "kicker": "Contact",

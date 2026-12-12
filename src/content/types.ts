@@ -18,7 +18,7 @@ export type Content = {
   exp: { kicker: string; title: string; jobs: string; items: { slug?: string; org: string; role: string; from: string; to: string; y: string; points: string[]; gallery?: Gallery }[] };
   skills: { kicker: string; title: string; groups: string[]; items: string[][] };
   edu: { kicker: string; title: string; items: { degree: string; school: string; year: string }[] };
-  videos: Record<"title" | "intro" | "long" | "shorts" | "latest" | "latestDesc" | "watch" | "subscribe" | "channel" | "subscribers" | "views" | "count", string>;
+  videos: Record<"title" | "intro" | "long" | "shorts" | "latest" | "latestDesc" | "watch" | "subscribe" | "channel" | "subscribers" | "views" | "count" | "prev" | "next", string>;
   contact: { kicker: string; title: string; line: string; cta: string };
   footer: { rights: string; built: string };
 };

@@ -7,6 +7,7 @@ import { NanoField } from "@/components/NanoField";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { ExperienceSwitcher } from "@/components/ExperienceSwitcher";
 import { AiPipeline } from "@/components/AiPipeline";
+import { ShortsScroller } from "@/components/ShortsScroller";
 import { HeroType } from "@/components/HeroType";
 import { ArrowIcon, CodeIcon, DownloadIcon, ExternalIcon, MailIcon, PersonIcon, PlayIcon, PlayStoreIcon, EyeIcon } from "@/components/icons";
 import { asset, links, playStore, projectLinks, shorts, shotNames, shotSize, videos, viewsBadgeFrom, wideShots, shotLangOnly, webpShots, type ProjectId } from "@/site.config";
@@ -229,7 +230,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
               </ul>
             </div>
             <h3 className="cn-vid-h">{c.videos.shorts}<span>{shorts.length}</span></h3>
-            <ul className="cn-shorts">
+            <ShortsScroller prev={c.videos.prev} next={c.videos.next}>
               {shortsByViews.map((v) => (
                 <li key={v.id}>
                   <a className="panel" href={`https://www.youtube.com/shorts/${v.id}`} target="_blank" rel="noopener noreferrer">
@@ -242,7 +243,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
                   </a>
                 </li>
               ))}
-            </ul>
+            </ShortsScroller>
             <div className="cn-ctas">
               <a className="cn-btn pri" href={`${links.youtube}?sub_confirmation=1`} target="_blank" rel="noopener noreferrer"><PlayIcon />{c.videos.subscribe}</a>
               <a className="cn-btn" href={links.youtube} target="_blank" rel="noopener noreferrer">{c.videos.channel}<ExternalIcon /></a>
