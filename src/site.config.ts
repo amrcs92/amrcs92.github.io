@@ -32,6 +32,7 @@ export const videos: { id: string; title: string; length: string }[] = [
 
 /** YouTube Shorts, newest first (the page shows them most viewed first). Thumbnails: /videos/{id}.webp, 9:16. */
 export const shorts: { id: string; title: string }[] = [
+  { id: "iwKfO8WVyiI", title: "Who Still Owes You Money? This App Answers in One Look" },
   { id: "s1oq8qTybTg", title: "I Built an App So I Never Hit My Claude Limit Blind" },
   { id: "9vg4gziMo9g", title: "5 Visual Studio Code Shortcuts You'll Use Every Day" },
   { id: "2A8ZfYvMBeQ", title: "Why Is Your App Slow? 1 Missing Database Index (MySQL & PostgreSQL)" },
@@ -62,8 +63,8 @@ export type ProjectId = "cartopia" | "mizan" | "dawa2" | "fakkerni" | "claude-us
 /** A Google Play listing, with the store page in the reader's language. */
 export const playStore = (pkg: string, lang: string) => `https://play.google.com/store/apps/details?id=${pkg}&hl=${lang}`;
 
-/** `apk` is the main button: a download (an .exe when `kind` is "exe"), a video tour when `kind` is "video", the Play package name when `kind` is "play", or none when `kind` is "site", where the project site in `view` is the main button; `video` is a video tour shown as the second button on a "site" project; `view` is the project site, or the source repo when `code` is set. */
-export const projectLinks: Record<ProjectId, { apk?: string; kind?: "exe" | "video" | "play" | "site"; video?: string; code?: boolean; view?: { en: string; ar: string } }> = {
+/** `apk` is the main button: a download (an .exe when `kind` is "exe"), a video tour when `kind` is "video", the Play package name when `kind` is "play", or none when `kind` is "site", where the project site in `view` is the main button; `view` is the project site, or the source repo when `code` is set. */
+export const projectLinks: Record<ProjectId, { apk?: string; kind?: "exe" | "video" | "play" | "site"; code?: boolean; view?: { en: string; ar: string } }> = {
   cartopia: {
     apk: "https://youtu.be/kiOWb290oNQ",
     kind: "video",
@@ -71,8 +72,8 @@ export const projectLinks: Record<ProjectId, { apk?: string; kind?: "exe" | "vid
     view: { en: "https://github.com/amrcs92/cartopia", ar: "https://github.com/amrcs92/cartopia" },
   },
   mizan: {
-    kind: "site",
-    video: "https://youtu.be/MKD0owQHMmY",
+    apk: "https://youtu.be/MKD0owQHMmY",
+    kind: "video",
     view: { en: `${siteUrl}/mizan-site/`, ar: `${siteUrl}/mizan-site/ar/` },
   },
   dawa2: {
