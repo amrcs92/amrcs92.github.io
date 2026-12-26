@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent, type ReactNode } from "react";
+import { useRef, useState, useSyncExternalStore, type KeyboardEvent, type ReactNode } from "react";
 import { DesktopIcon, GlobeIcon, PhoneIcon } from "@/components/icons";
 import type { ProjectType } from "@/site.config";
 
@@ -28,12 +28,6 @@ export function WorkTabs({ groups, label }: { groups: WorkGroup[]; label: string
   const all = groups.flatMap((g) => g.items);
   const sel = all.some((p) => p.id === fromHash) ? fromHash : picked;
   const open = groups.findIndex((g) => g.items.some((p) => p.id === sel));
-
-  // A linked project may be hidden when the browser looks for it: bring the section into view.
-  useEffect(() => {
-    if (all.some((p) => p.id === hashId())) requestAnimationFrame(() => document.getElementById("work-tabs")?.scrollIntoView({ block: "start" }));
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- once, on load
-  }, []);
 
   function pick(type: ProjectType, id: string) {
     history.replaceState(null, "", `#work-${id}`); // no scroll, no hashchange event

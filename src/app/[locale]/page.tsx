@@ -10,6 +10,7 @@ import { WorkTabs } from "@/components/WorkTabs";
 import { AiPipeline } from "@/components/AiPipeline";
 import { ShortsScroller } from "@/components/ShortsScroller";
 import { HeroType } from "@/components/HeroType";
+import { HashLanding } from "@/components/HashLanding";
 import { ArrowIcon, CodeIcon, DownloadIcon, ExternalIcon, MailIcon, PersonIcon, PlayIcon, PlayStoreIcon, EyeIcon } from "@/components/icons";
 import { asset, links, playStore, projectLinks, projectType, projectTypes, shorts, shotNames, shotSize, videos, viewsBadgeFrom, wideShots, shotLangOnly, webpShots, type ProjectId } from "@/site.config";
 import ytStats from "@/youtube-stats.json";
@@ -116,6 +117,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   return (
     <div className="cn">
       <NanoField />
+      <HashLanding />
       <a className="skip" href="#main">{ar ? "تخطَّ إلى المحتوى" : "Skip to content"}</a>
       <header className="cn-h">
         <div className="wrap">

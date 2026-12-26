@@ -330,7 +330,8 @@ html[lang="ar"] .cn-wk-tech { justify-content: flex-end; }
 /* Work screenshot gallery (under an experience entry) and its lightbox */
 /* Experience: `git branch` switcher. Solid panels so the text never sits on the particle field. */
 .cn-xp { display: grid; gap: var(--space-4); align-items: start; }
-.cn-xp:not([data-ready]) .cn-xp-nav { display: none; }
+html:not([data-js]) .cn-xp-nav { display: none; }
+html[data-js] .cn-xp:not([data-ready]) .cn-xp-panel:not(:first-child) { display: none; }
 .cn-xp-nav { padding: 8px; display: flex; flex-direction: column; gap: 4px; }
 .cn-xp-cmd { margin: 4px 8px 6px; font-family: var(--font-cn-mono); font-size: 13px; color: var(--cn-ink); }
 .cn-xp-tabs { display: flex; flex-direction: column; gap: 4px; }
@@ -361,7 +362,7 @@ html[lang="ar"] .cn-wk-tech { justify-content: flex-end; }
   html[lang="ar"] .cn-xp-body h3 { letter-spacing: 0; }
 }
 @media (min-width: 1040px) {
-  .cn-xp[data-ready] { grid-template-columns: 320px minmax(0, 1fr); gap: var(--space-6); }
+  html[data-js] .cn-xp { grid-template-columns: 320px minmax(0, 1fr); gap: var(--space-6); }
 }
 
 .cn-gal { margin-top: var(--space-6); }

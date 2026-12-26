@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent } from "react";
+import { useRef, useState, useSyncExternalStore, type KeyboardEvent } from "react";
 import type { Content } from "@/content/types";
 import { WorkGallery } from "@/components/WorkGallery";
 
@@ -9,7 +9,8 @@ type Job = Content["exp"]["items"][number];
 /**
  * Experience as a `git branch` switcher: a list of jobs next to one detail panel.
  * Every job's panel is in the static HTML (search engines, ATS and screen readers read them all);
- * once hydrated, only the selected one shows. Without JavaScript all jobs simply stack.
+ * with JavaScript on, CSS shows only the first until hydration, then only the selected one, so the
+ * page never jumps. Without JavaScript all jobs simply stack.
  */
 const noop = () => () => {};
 const onHash = (cb: () => void) => { window.addEventListener("hashchange", cb); return () => window.removeEventListener("hashchange", cb); };
@@ -17,19 +18,12 @@ const onHash = (cb: () => void) => { window.addEventListener("hashchange", cb); 
 export function ExperienceSwitcher({ items, label }: { items: Job[]; label: string }) {
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const ids = items.map((j, i) => `exp-${j.slug ?? i}`);
-  // False in the static HTML, true once hydrated: until then every job shows.
+  // False in the static HTML, true once hydrated: until then CSS picks what shows.
   const ready = useSyncExternalStore(noop, () => true, () => false);
   // The address names the selected job (#exp-us-legalization), so it can be linked to.
   const fromHash = useSyncExternalStore(onHash, () => ids.indexOf(decodeURIComponent(location.hash.slice(1))), () => -1);
   const [picked, setPicked] = useState(0);
   const sel = fromHash >= 0 ? fromHash : picked;
-
-  // Hiding the other jobs on load shortens the page, which throws off the browser's own jump to
-  // #exp-…; scroll the linked job into view once it is the only one showing.
-  useEffect(() => {
-    const id = decodeURIComponent(location.hash.slice(1));
-    if (id.startsWith("exp-")) requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ block: "start" }));
-  }, []);
 
   function pick(k: number, focus = false) {
     history.replaceState(null, "", `#${ids[k]}`); // no scroll, no hashchange event
