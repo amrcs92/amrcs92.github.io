@@ -19,6 +19,9 @@ export const viewsBadgeFrom = 1000;
 
 /** YouTube videos on programming and tech, newest first (no gaming). The first one is featured, described by `videos.latestDesc` in the messages. Thumbnails: /videos/{id}.webp, 16:9. */
 export const videos: { id: string; title: string; length: string }[] = [
+  { id: "fYgewVJJ-Yw", title: "Laravel Rust Is 18× Faster. But That's Not the Real Story", length: "13:02" },
+  { id: "mmpwSxxsJVs", title: "How to Study Advanced Laravel (The Way Seniors Actually Learned It)", length: "10:41" },
+  { id: "YTUAyAKs5mM", title: "I Made This Whole Video with Claude. Here's How.", length: "8:12" },
   { id: "MKD0owQHMmY", title: "I Built an Invoicing App for Businesses Paid in Installments (Full Tour)", length: "3:56" },
   { id: "PGyADqEDJLU", title: "I Built a Windows App So I Never Hit My Claude Limit Blind", length: "7:47" },
   { id: "8g8dZRrNlOU", title: "USB-C Doesn't Mean Fast Charging: Check This Before You Buy", length: "0:39" },
@@ -32,6 +35,9 @@ export const videos: { id: string; title: string; length: string }[] = [
 
 /** YouTube Shorts, newest first (the page shows them most viewed first). Thumbnails: /videos/{id}.webp, 9:16. */
 export const shorts: { id: string; title: string }[] = [
+  { id: "EyNEf7VxRKQ", title: "Laravel Just Went Rust (18× Faster)" },
+  { id: "DVHylSiNUDg", title: "This Laravel Bug Lost 1 Cent on 38 Bookings" },
+  { id: "bCOoIThe-bk", title: "Why Your Videos Look Cheap: 7 Rules to Look Pro" },
   { id: "iwKfO8WVyiI", title: "Who Still Owes You Money? This App Answers in One Look" },
   { id: "s1oq8qTybTg", title: "I Built an App So I Never Hit My Claude Limit Blind" },
   { id: "9vg4gziMo9g", title: "5 Visual Studio Code Shortcuts You'll Use Every Day" },
