@@ -103,10 +103,15 @@ export const projectLinks: Record<ProjectId, { apk?: string; kind?: "exe" | "vid
   },
 };
 
+/** The Featured work tabs, in order, and the tab each project is under. */
+export const projectTypes = ["web", "mobile", "desktop"] as const;
+export type ProjectType = (typeof projectTypes)[number];
+export const projectType: Record<ProjectId, ProjectType> = { cartopia: "web", mizan: "web", dawa2: "mobile", fakkerni: "mobile", zukhr: "mobile", "claude-usage-tray": "desktop" };
+
 export const shotSize: Record<ProjectId, [number, number]> = { cartopia: [1200, 750], mizan: [1200, 750], dawa2: [540, 1125], fakkerni: [540, 1200], zukhr: [540, 960], "claude-usage-tray": [364, 541] };
 export const shotNames: Record<ProjectId, [string, string]> = { cartopia: ["shop", "checkout"], mizan: ["dashboard", "invoice-detail"], dawa2: ["today", "alarm"], fakkerni: ["home", "medication"], zukhr: ["home", "reader"], "claude-usage-tray": ["dashboard", "dashboard-high"] };
 
-/** Web projects: landscape .webp screens, stacked instead of side by side. "en" when the UI is English only, "both" when there are screens per language. */
+/** Web projects: landscape .webp screens. "en" when the UI is English only, "both" when there are screens per language. */
 export const wideShots: Partial<Record<ProjectId, "en" | "both">> = { cartopia: "en", mizan: "both" };
 
 /** Phone apps with one UI language: their screens are shown on both pages. */

@@ -6,11 +6,12 @@ import type { Content } from "@/content/types";
 import { NanoField } from "@/components/NanoField";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { ExperienceSwitcher } from "@/components/ExperienceSwitcher";
+import { WorkTabs } from "@/components/WorkTabs";
 import { AiPipeline } from "@/components/AiPipeline";
 import { ShortsScroller } from "@/components/ShortsScroller";
 import { HeroType } from "@/components/HeroType";
 import { ArrowIcon, CodeIcon, DownloadIcon, ExternalIcon, MailIcon, PersonIcon, PlayIcon, PlayStoreIcon, EyeIcon } from "@/components/icons";
-import { asset, links, playStore, projectLinks, shorts, shotNames, shotSize, videos, viewsBadgeFrom, wideShots, shotLangOnly, webpShots, type ProjectId } from "@/site.config";
+import { asset, links, playStore, projectLinks, projectType, projectTypes, shorts, shotNames, shotSize, videos, viewsBadgeFrom, wideShots, shotLangOnly, webpShots, type ProjectId } from "@/site.config";
 import ytStats from "@/youtube-stats.json";
 
 /** Both theme variants render; CSS shows the one matching the active theme. Screens always match the page language. */
@@ -44,6 +45,48 @@ function VideoThumb({ id, length, badge }: { id: string; length: string; badge?:
       <span>{length}</span>
       {badge}
     </span>
+  );
+}
+
+/** One project on the Featured work stage: the text, then its two screens. */
+function Project({ p, c, locale }: { p: Content["projects"][number]; c: Content; locale: string }) {
+  const pl = projectLinks[p.id];
+  const wide = Boolean(wideShots[p.id]);
+  return (
+    <>
+      <div className="cn-wk-text">
+        <p className="cn-wk-st"><span className={pl.kind === "soon" ? "cn-dot soon" : "cn-dot"} />{p.status}</p>
+        <h3 className={p.name.length > 10 ? "long" : undefined}>{p.name}</h3>
+        <p className="cn-wk-tag">{p.tagline}</p>
+        <p>{p.desc}</p>
+        <p className="cn-wk-how">{"// "}<b>{c.ui.how}:</b> {p.how}</p>
+        <ul className="cn-wk-tech" aria-label={c.ui.built} dir="ltr">
+          {p.tags.map((t) => <li key={t}>{t}</li>)}
+        </ul>
+        <div className="cn-ctas">
+          {pl.kind === "video" ? (
+            <a className="cn-btn pri" href={pl.apk} target="_blank" rel="noopener noreferrer"><PlayIcon />{c.ui.video}</a>
+          ) : pl.kind === "play" && pl.apk ? (
+            <a className="cn-btn pri" href={playStore(pl.apk, locale)} target="_blank" rel="noopener noreferrer"><PlayStoreIcon />{c.ui.play}</a>
+          ) : pl.kind === "soon" ? (
+            <span className="cn-btn pri soon" aria-disabled="true"><PlayStoreIcon />{c.ui.soon}</span>
+          ) : pl.kind === "site" && pl.view ? (
+            <a className="cn-btn pri" href={pl.view[locale as "en" | "ar"]} target="_blank" rel="noopener noreferrer">{c.ui.view}<ArrowIcon /></a>
+          ) : (
+            <a className="cn-btn pri" href={pl.apk}><DownloadIcon />{pl.kind === "exe" ? c.ui.exe : c.ui.apk}</a>
+          )}
+          {pl.view && pl.kind !== "site" && (
+            <a className="cn-btn" href={pl.view[locale as "en" | "ar"]} target="_blank" rel="noopener noreferrer">{pl.code ? c.ui.code : c.ui.view}{pl.code ? <ExternalIcon /> : <ArrowIcon />}</a>
+          )}
+        </div>
+      </div>
+      <div className="cn-wk-pics">
+        <div className={wide ? "wide" : p.id === "claude-usage-tray" ? "win" : undefined}>
+          <span><Shot id={p.id} i={0} lang={locale} label={p.shots[0]} name={p.name} /></span>
+          <span><Shot id={p.id} i={1} lang={locale} label={p.shots[1]} name={p.name} /></span>
+        </div>
+      </div>
+    </>
   );
 }
 
@@ -126,50 +169,20 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
                 ))}
               </dl>
             </div>
-            {c.projects.map((p) => {
-              const pl = projectLinks[p.id];
-              return (
-                <article key={p.id} className="panel cn-repo" style={{ ["--brand" as string]: `var(--brand-${p.id})` }}>
-                  <div className="cn-repo-h">
-                    {/* eslint-disable-next-line @next/next/no-img-element -- static export */}
-                    <img src={asset(`/apps/${p.id}.png`)} alt="" width={26} height={26} />
-                    <span className="path" dir="ltr">amrcs92/<b>{p.id}</b></span>
-                    <span className="st"><span className={projectLinks[p.id].kind === "soon" ? "cn-dot soon" : "cn-dot"} />{p.status}</span>
-                  </div>
-                  <div className="cn-repo-b">
-                    <div className={wideShots[p.id] ? "cn-shots wide" : "cn-shots"}>
-                      <Shot id={p.id} i={0} lang={locale} label={p.shots[0]} name={p.name} />
-                      <Shot id={p.id} i={1} lang={locale} label={p.shots[1]} name={p.name} />
-                    </div>
-                    <div className="cn-info">
-                      <h3>{p.name}<span lang={c.otherCode}>{p.alt}</span></h3>
-                      <p className="cn-tagline">{p.tagline}</p>
-                      <p>{p.desc}</p>
-                      <ul className="cn-tags" aria-label={c.ui.built} dir="ltr">
-                        {p.tags.map((t) => <li key={t}>{t}</li>)}
-                      </ul>
-                      <p className="cn-comment">{"// "}<b>{c.ui.how}:</b> {p.how}</p>
-                      <div className="cn-ctas">
-                        {pl.kind === "video" ? (
-                          <a className="cn-btn pri" href={pl.apk} target="_blank" rel="noopener noreferrer"><PlayIcon />{c.ui.video}</a>
-                        ) : pl.kind === "play" && pl.apk ? (
-                          <a className="cn-btn pri" href={playStore(pl.apk, locale)} target="_blank" rel="noopener noreferrer"><PlayStoreIcon />{c.ui.play}</a>
-                        ) : pl.kind === "soon" ? (
-                          <span className="cn-btn pri soon" aria-disabled="true"><PlayStoreIcon />{c.ui.soon}</span>
-                        ) : pl.kind === "site" && pl.view ? (
-                          <a className="cn-btn pri" href={pl.view[locale as "en" | "ar"]} target="_blank" rel="noopener noreferrer">{c.ui.view}<ArrowIcon /></a>
-                        ) : (
-                          <a className="cn-btn pri" href={pl.apk}><DownloadIcon />{pl.kind === "exe" ? c.ui.exe : c.ui.apk}</a>
-                        )}
-                        {pl.view && pl.kind !== "site" && (
-                          <a className="cn-btn" href={pl.view[locale as "en" | "ar"]} target="_blank" rel="noopener noreferrer">{pl.code ? c.ui.code : c.ui.view}{pl.code ? <ExternalIcon /> : <ArrowIcon />}</a>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                </article>
-              );
-            })}
+            <WorkTabs
+              label={c.work.tabs}
+              groups={projectTypes.map((type) => ({
+                type,
+                label: c.work.types[type],
+                items: c.projects.filter((p) => projectType[p.id] === type).map((p) => ({
+                  id: p.id,
+                  name: p.name,
+                  note: p.status.split(" · ")[1] ?? p.status,
+                  icon: asset(`/apps/${p.id}.png`),
+                  panel: <Project key={p.id} p={p} c={c} locale={locale} />,
+                })),
+              }))}
+            />
           </section>
 
           <section className="cn-sec" id="ai">

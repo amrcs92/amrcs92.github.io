@@ -57,6 +57,12 @@
     "kicker": "Featured work",
     "title": "Two web apps, three Android apps and a Windows tool, shipped end to end.",
     "intro": "I designed, directed and shipped all six. Cartopia and Mizan are in my own stack, Laravel. The apps are outside it, so I built them through an AI-directed workflow — not hand-coded React Native, Kotlin or Python — and I say so up front.",
+    "tabs": "App types",
+    "types": {
+      "web": "Web apps",
+      "mobile": "Mobile apps",
+      "desktop": "Desktop apps"
+    },
     "crew": {
       "cmd": "git shortlog --team",
       "rows": [

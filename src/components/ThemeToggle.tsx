@@ -5,8 +5,8 @@ import { MoonIcon, SunIcon } from "./icons";
 
 export const THEME_KEY = "theme";
 
-/** Runs in <head> before paint: the visitor's stored choice, else the system setting. */
-export const themeScript = `(function(){try{var t=localStorage.getItem("${THEME_KEY}");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){document.documentElement.setAttribute("data-theme","light")}})();`;
+/** Runs in <head> before paint: the visitor's stored choice, else the system setting. Also marks that JavaScript is on (`data-js`). */
+export const themeScript = `(function(){document.documentElement.setAttribute("data-js","");try{var t=localStorage.getItem("${THEME_KEY}");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){document.documentElement.setAttribute("data-theme","light")}})();`;
 
 function stored(): string | null {
   try { return localStorage.getItem(THEME_KEY); } catch { return null; }
