@@ -3,6 +3,9 @@ name: Deploy website
 on:
   push:
     branches: [main]
+  schedule:
+    # Every 6 hours, to refresh the YouTube numbers.
+    - cron: "17 */6 * * *"
   workflow_dispatch:
 
 permissions:
@@ -22,6 +25,11 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # A push still deploys with the committed numbers if YouTube can't be read. A scheduled run stops
+      # instead, so the live site keeps its newer numbers.
+      - name: Refresh YouTube numbers
+        run: npm run yt-stats
+        continue-on-error: ${{ github.event_name != 'schedule' }}
       - run: npm run lint
       - run: npx tsc --noEmit
       - run: npm run build

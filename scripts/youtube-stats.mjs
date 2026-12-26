@@ -1,6 +1,6 @@
 // Refreshes src/youtube-stats.json: the channel's subscriber count and the view count of every
-// video and short listed in src/site.config.ts. Run it locally, then commit the JSON:
-//   npm run yt-stats
+// video and short listed in src/site.config.ts. The deploy workflow runs it before every build and
+// every 6 hours, so the committed JSON is only the fallback. To refresh that: npm run yt-stats
 // It reads the public YouTube pages (no API key), so it needs nothing but a network connection.
 import { readFileSync, writeFileSync } from "node:fs";
 
@@ -29,12 +29,15 @@ for (const tab of ["", "/videos", "/shorts", "/about"]) {
 if (!subText) throw new Error("Subscriber count not found on the channel page");
 const subscribers = Math.round(parseFloat(subText[1].replace(/,/g, "")) * { "": 1, K: 1e3, M: 1e6 }[subText[2]]);
 
-const views = {};
-for (const id of ids) {
+const viewCount = async (id) => {
   const m = (await page(`https://www.youtube.com/watch?v=${id}`)).match(/"viewCount":"(\d+)"/);
   if (!m) throw new Error(`View count not found for ${id}`);
-  views[id] = Number(m[1]);
-}
+  return [id, Number(m[1])];
+};
+// Five at a time: quick, without flooding YouTube.
+const counts = [];
+for (let i = 0; i < ids.length; i += 5) counts.push(...(await Promise.all(ids.slice(i, i + 5).map(viewCount))));
+const views = Object.fromEntries(counts);
 
 const out = { updated: new Date().toISOString().slice(0, 10), subscribers, views };
 writeFileSync(new URL("../src/youtube-stats.json", import.meta.url), JSON.stringify(out, null, 2) + "\n");
