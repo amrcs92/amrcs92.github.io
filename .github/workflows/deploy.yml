@@ -28,6 +28,8 @@ jobs:
       # A push still deploys with the committed numbers if YouTube can't be read. A scheduled run stops
       # instead, so the live site keeps its newer numbers.
       - name: Refresh YouTube numbers
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
         run: npm run yt-stats
         continue-on-error: ${{ github.event_name != 'schedule' }}
       - run: npm run lint
